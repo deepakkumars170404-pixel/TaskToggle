@@ -59,16 +59,31 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   // ConnectX Direct Single Sign-On (SSO) Handler
   const [isConnecting, setIsConnecting] = useState(false);
 
+  // Pre-warm ConnectX backend on mount so Render free tier wakes up in background
+  useEffect(() => {
+    fetch('https://wegrow-connectx-backend.onrender.com/api/health').catch(() => {});
+  }, []);
+
   const handleLaunchConnectX = async () => {
-    // If embedded inside ConnectX iframe, notify parent to switch back to ConnectX
+    // If embedded inside ConnectX iframe, notify parent to switch back to ConnectX (0ms)
     if (window.self !== window.top) {
       window.parent.postMessage({ type: 'NAVIGATE_CONNECTX', app: 'teams' }, '*');
       return;
     }
 
+    const baseConnectx = connectxUrl.replace(/\/+$/, '');
+    const tokenCacheKey = currentUser.email ? `tasktoggle_connectx_token_${currentUser.email.trim().toLowerCase()}` : '';
+    const cachedToken = tokenCacheKey ? localStorage.getItem(tokenCacheKey) : null;
+
+    // Instant redirect if we already have a cached ConnectX SSO token (0ms)
+    if (cachedToken) {
+      window.location.href = `${baseConnectx}/?token=${encodeURIComponent(cachedToken)}&empId=${encodeURIComponent(currentUser.employeeId || '')}`;
+      return;
+    }
+
     setIsConnecting(true);
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 1500);
 
     try {
       // 1. Authenticate with ConnectX backend API using active staff credentials
@@ -87,8 +102,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           const data = await resp.json();
           if (data && data.token) {
             clearTimeout(timeoutId);
-            const ssoUrl = `${connectxUrl.replace(/\/+$/, '')}/?token=${encodeURIComponent(data.token)}&empId=${encodeURIComponent(currentUser.employeeId || '')}`;
-            window.location.href = ssoUrl;
+            if (tokenCacheKey) {
+              localStorage.setItem(tokenCacheKey, data.token);
+            }
+            window.location.href = `${baseConnectx}/?token=${encodeURIComponent(data.token)}&empId=${encodeURIComponent(currentUser.employeeId || '')}`;
             return;
           }
         }
@@ -100,9 +117,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     }
 
     // Fallback if backend API is offline, timed out, or user has no password
-    const fallbackUrl = `${connectxUrl.replace(/\/+$/, '')}/?empId=${encodeURIComponent(currentUser.employeeId || '')}`;
     setIsConnecting(false);
-    window.location.href = fallbackUrl;
+    window.location.href = `${baseConnectx}/?empId=${encodeURIComponent(currentUser.employeeId || '')}`;
   };
 
   // Close App Switcher on outside click
