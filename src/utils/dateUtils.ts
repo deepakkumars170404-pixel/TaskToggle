@@ -21,7 +21,18 @@ export function useLiveDateTime() {
     hour12: true,
   });
 
-  return { weekdayDate, timeString, now };
+  const todayStandard = now.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  const todayShort = now.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+  });
+
+  return { weekdayDate, timeString, todayStandard, todayShort, now };
 }
 
 export function getTodayDateString(): string {

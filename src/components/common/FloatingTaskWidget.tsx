@@ -103,7 +103,7 @@ export const FloatingTaskWidget: React.FC = () => {
         width: initialWidth,
         height: initialHeight,
         preferInitialWindowPlacement: false,
-      });
+      } as any);
 
       // 1. Instantly copy all compiled CSS rules directly from memory (0ms network delay, eliminates FOUC)
       let inlinedStyles = '';
