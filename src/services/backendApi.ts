@@ -330,7 +330,8 @@ class BackendApiService {
       try {
         const { data, error } = await supabase.from('org_settings').select('*').limit(1).maybeSingle();
         if (!error && data && data.org_name) {
-          const org: OrgSettings = { orgName: data.org_name, contactEmail: data.contact_email || 'deepak@organization.com', accentColor: '#4F46E5' };
+          const cleanName = data.org_name.trim().toLowerCase() === 'deepak' ? 'WeGrow' : data.org_name;
+          const org: OrgSettings = { orgName: cleanName, contactEmail: data.contact_email || 'admin@wegrow.in', accentColor: '#4F46E5' };
           localStorage.setItem(`${STORAGE_PREFIX}org_settings`, JSON.stringify(org));
           return org;
         }
@@ -340,7 +341,12 @@ class BackendApiService {
     }
 
     const saved = localStorage.getItem(`${STORAGE_PREFIX}org_settings`);
-    return saved ? JSON.parse(saved) : INITIAL_ORG_SETTINGS;
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.orgName?.trim().toLowerCase() === 'deepak') parsed.orgName = 'WeGrow';
+      return parsed;
+    }
+    return INITIAL_ORG_SETTINGS;
   }
 
   async updateOrgSettings(settings: Partial<OrgSettings>): Promise<void> {

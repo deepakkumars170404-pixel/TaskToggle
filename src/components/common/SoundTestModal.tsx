@@ -104,15 +104,15 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4.5 bg-gradient-to-r from-primary-50/80 via-white to-slate-50 border-b border-slate-200">
+        <div className="flex items-center justify-between px-6 py-4.5 bg-gradient-to-r from-indigo-50/80 via-white to-slate-50 border-b border-slate-200">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-500 text-white flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
               <Volume2 className="w-5 h-5 text-white" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
                 Sound & Notification Test Lab
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-primary-100 text-primary-600 px-2 py-0.5 rounded-full border border-primary-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full border border-indigo-200">
                   Interactive
                 </span>
               </h2>
@@ -135,8 +135,8 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
         <div className="p-6 space-y-4.5 max-h-[75vh] overflow-y-auto">
           {/* Action Feedback Banner */}
           {lastActionMessage && (
-            <div className="p-3 bg-primary-50 border border-primary-200 rounded-xl text-xs font-semibold text-primary-700 flex items-center gap-2 animate-in fade-in duration-150">
-              <Sparkles className="w-4 h-4 text-primary-500 shrink-0" />
+            <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-xs font-semibold text-indigo-800 flex items-center gap-2 animate-in fade-in duration-150">
+              <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
               <span>{lastActionMessage}</span>
             </div>
           )}
@@ -172,7 +172,7 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
               <button
                 type="button"
                 onClick={handleRequestPermission}
-                className="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold shadow-xs cursor-pointer active:scale-95 transition-all shrink-0"
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs cursor-pointer active:scale-95 transition-all shrink-0"
               >
                 Request Permission
               </button>
@@ -231,17 +231,17 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
             </div>
 
             {/* 2. Task Assignment Allotment Chime */}
-            <div className="p-4 rounded-xl border border-primary-200 bg-primary-50/30 hover:bg-primary-50/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/30 hover:bg-indigo-50/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center shrink-0 border border-primary-200">
-                  <Send className="w-4.5 h-4.5 text-primary-500" />
+                <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 border border-indigo-200">
+                  <Send className="w-4.5 h-4.5 text-indigo-600" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-slate-900">
                       2. New Task Allotment Chime
                     </h3>
-                    <span className="text-[9px] font-black uppercase tracking-wider bg-primary-100 text-primary-700 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] font-black uppercase tracking-wider bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded">
                       4-Tone Ascending
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
                     playAssignmentAlertSound();
                     showActionFeedback('🔊 Played New Task Allotment sound!');
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-primary-100 text-primary-700 border border-primary-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-2xs"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-2xs"
                   title="Play audio only"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
@@ -280,56 +280,10 @@ export const SoundTestModal: React.FC<SoundTestModalProps> = ({ isOpen, onClose 
                     });
                     showActionFeedback('🔔 Triggered Task Alert chime + visual text popup banner!');
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-xs"
+                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-xs"
                 >
                   <Bell className="w-3.5 h-3.5" />
                   <span>Test Full Alert</span>
-                </button>
-              </div>
-            </div>
-
-            {/* 2b. Special Date & Time Schedule Allotment Alert */}
-            <div className="p-4 rounded-xl border border-primary-300 bg-primary-50/40 hover:bg-primary-50/70 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Calendar className="w-4.5 h-4.5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Special Date & Time Assignment Alert
-                    </h3>
-                    <span className="text-[9px] font-black uppercase tracking-wider bg-primary-100 text-primary-800 px-1.5 py-0.5 rounded border border-primary-200">
-                      Sound + Screen Banner
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Ascending notify chime + visual on-screen alert banner popping up when Admin assigns special date, timing, or event shifts to specific staff.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerTaskAlert({
-                      id: `test_event_${Date.now()}`,
-                      title: '🗓️ Special Schedule Allotted by Admin (Deepak)',
-                      taskTitle: 'Annual Day Preparation & Special Shift',
-                      message: 'Special Working Hours: 8:00 AM - 6:00 PM on 28 Oct 2026',
-                      senderName: 'Deepak (Admin)',
-                      dueDate: '28 Oct 2026',
-                      dueTime: '8:00 AM - 6:00 PM',
-                      priority: 'High',
-                      type: 'event',
-                    });
-                    showActionFeedback('🔔 Triggered Special Date & Time alert sound + screen message!');
-                  }}
-                  className="px-3.5 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shadow-xs"
-                >
-                  <Bell className="w-3.5 h-3.5" />
-                  <span>Test Special Alert</span>
                 </button>
               </div>
             </div>

@@ -51,13 +51,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
   };
 
   const navContent = (
-    <div className="flex flex-col justify-between h-full p-4 sm:p-5">
-      <div className="space-y-5">
+    <div className="flex flex-col justify-between h-full p-3 sm:p-3.5 gap-2">
+      <div className="space-y-3">
         {/* User Card on Top of Sidebar */}
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs flex items-center justify-between">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs flex items-center justify-between">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-xs shrink-0 ${
+              className={`w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-xs shrink-0 ${
                 currentUser.avatarBg || 'bg-primary-500'
               }`}
             >
@@ -111,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
         </div>
 
         {/* Navigation list */}
-        <nav className="space-y-1.5">
+        <nav className="space-y-1">
           {isExecutiveRole(currentUser.role) ? (
             <>
               <button
@@ -308,7 +308,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
       </div>
 
       {/* Bottom Section: Office hours info + Logout */}
-      <div className="pt-4 border-t border-slate-200 space-y-3">
+      <div className="pt-2.5 border-t border-slate-200 space-y-2">
         {/* PWA Install Button */}
         <button
           type="button"
@@ -316,7 +316,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
             if (onCloseMobile) onCloseMobile();
             window.dispatchEvent(new CustomEvent('open-pwa-install'));
           }}
-          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-primary-600 bg-primary-50/80 hover:bg-primary-100 border border-primary-200/80 transition-all cursor-pointer shadow-2xs active:scale-95"
+          className="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-primary-600 bg-primary-50/80 hover:bg-primary-100 border border-primary-200/80 transition-all cursor-pointer shadow-2xs active:scale-95"
           title="Install TaskToggle on desktop or mobile home screen"
         >
           <div className="flex items-center gap-2">
@@ -328,13 +328,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
           </span>
         </button>
 
-        <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-[11px] text-slate-500 shadow-2xs">
+        <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-[11px] text-slate-500 shadow-2xs">
           <div className="flex items-center gap-1.5 font-bold text-slate-800 mb-0.5">
             <Clock className="w-3.5 h-3.5 text-primary-500" />
             <span>Working Schedule</span>
           </div>
           <div className="font-semibold text-slate-700">{officeTiming.openTime} – {officeTiming.closeTime}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 font-medium">{officeTiming.workingDays.join(', ')}</div>
+          <div className="text-[10px] text-slate-400 mt-0.5 font-medium truncate">{officeTiming.workingDays.join(', ')}</div>
         </div>
 
         <button
@@ -343,7 +343,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
             if (onCloseMobile) onCloseMobile();
             logout();
           }}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           <span>Log out</span>
@@ -355,7 +355,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
   return (
     <>
       {/* 1. Desktop Persistent Sidebar */}
-      <aside className="hidden md:flex w-64 bg-white border-r border-slate-200 min-h-[calc(100vh-65px)] shrink-0 flex-col justify-between shadow-2xs">
+      <aside className="hidden md:flex w-64 bg-white border-r border-slate-200 h-full overflow-y-auto shrink-0 flex-col justify-between shadow-2xs">
         {navContent}
       </aside>
 

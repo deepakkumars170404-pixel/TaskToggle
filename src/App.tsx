@@ -36,7 +36,7 @@ const MainLayout: React.FC = () => {
   }
 
   return (
-    <div className={`min-h-screen flex flex-col ${isEmbedded ? 'bg-transparent' : 'bg-[var(--bg-canvas)]'}`}>
+    <div className={`h-screen overflow-hidden flex flex-col ${isEmbedded ? 'bg-transparent' : 'bg-[var(--bg-canvas)]'}`}>
       {/* Top Header */}
       {!isEmbedded && (
         <Header onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
